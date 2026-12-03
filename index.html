@@ -154,7 +154,17 @@ const DB = {
 const grades={"A+":4,"A":3.75,"A-":3.5,"B+":3.25,"B":3,"B-":2.75,"C+":2.5,"C":2.25,"D":2,"F":0};
 const subject=document.getElementById("subject"), year=document.getElementById("year");
 const step1=document.getElementById("step1"), stepSyllabus=document.getElementById("stepSyllabus"), stepCourses=document.getElementById("stepCourses");
-Object.keys(DB).sort().forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;subject.appendChild(o)});
+// NU Honours subject list (Bachelor of Arts, Social Science, Business Administration and Science)
+const SUBJECTS = [
+ "Bangla", "English", "Arabic", "Sanskrit", "History", "Philosophy",
+ "Islamic Studies", "Islamic History & Culture", "Anthropology and Information Science",
+ "B-Music", "B-Sports", "Economics", "Political Science", "Social Work",
+ "Sociology", "Anthropology", "Management", "Finance & Banking", "Marketing",
+ "Accounting", "Chemistry", "Physics", "Mathematics", "Statistics", "Botany",
+ "Zoology", "Biochemistry", "Geography & Environment", "Environmental Science",
+ "Psychology", "Nutrition Science", "Home Economics"
+];
+SUBJECTS.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;subject.appendChild(o)});
 let activeData=null;
 document.getElementById("check").onclick=()=>{
  if(!subject.value||!year.value){alert("বিষয় ও বর্ষ নির্বাচন করুন");return}
