@@ -1,147 +1,264 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EasyCGPA - NU Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e24">
+<title>EasyCGPA Premium</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
-header{background:#111827;color:white;text-align:center;padding:23px}
-header h1{margin:0;color:#60a5fa;font-size:30px}
-header p{color:#cbd5e1;font-size:13px}
-.container{max-width:700px;width:93%;margin:25px auto;background:white;padding:22px;border-radius:17px;box-shadow:0 5px 25px #0001}
-.page{display:none}.active{display:block}
-h2{text-align:center}
-label{display:block;font-weight:bold;margin:18px 0 8px}
-select,input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;background:white;font-size:15px}
-button{border:0;padding:14px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
-.primary{background:#2563eb;color:white;width:100%;margin-top:22px}
-.secondary{background:#eaf1ff;color:#1d4ed8;width:100%;margin-top:12px}
-.back{background:#e2e8f0;margin-bottom:15px}
-.info{text-align:center;color:#64748b;font-size:14px}
-.course{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:12px 0}
-.course-name{font-weight:bold;margin-bottom:8px}
-.course-meta{font-size:13px;color:#64748b;margin-bottom:10px}
-.course select{padding:10px}
-.result{display:none;background:#eff6ff;text-align:center;padding:20px;border-radius:12px;margin-top:20px}
-.result h1{color:#2563eb;font-size:38px}
-.notice{background:#fff7ed;color:#9a3412;padding:14px;border-radius:10px;line-height:1.6}
-footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top left,#243b79,transparent 35%),
+ radial-gradient(circle at bottom right,#48265f,transparent 30%),#080d20;
+ color:#f5f7ff;min-height:100vh
+}
+header{
+ padding:22px 6%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #ffffff18;
+ background:#080d20cc
+}
+.logo{font-size:26px;font-weight:900}
+.logo span{color:#8daaff}
+.status{font-size:10px;color:#a8ffc9;background:#163c34;
+ padding:8px 12px;border-radius:20px}
+.main{max-width:720px;width:92%;margin:30px auto}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:linear-gradient(145deg,#192548f2,#101a35f5);
+ border:1px solid #ffffff18;border-radius:22px;
+ padding:25px;box-shadow:0 20px 60px #0005
+}
+.hero{text-align:center;margin-bottom:28px}
+.hero-icon{
+ width:62px;height:62px;margin:0 auto 15px;
+ display:grid;place-items:center;border-radius:18px;
+ font-size:28px;background:linear-gradient(135deg,#477aff,#985cff)
+}
+.hero h1{font-size:28px}
+.hero h1 span{color:#8daaff}
+.hero p{color:#aab6d4;font-size:13px;margin-top:9px}
+h2{font-size:21px;margin-bottom:8px}
+.subtitle{color:#9ba8c7;font-size:12px;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:bold;margin:19px 0 9px}
+select{
+ width:100%;padding:14px;border-radius:11px;
+ border:1px solid #ffffff20;background:#101a36;
+ color:white;font-size:14px;outline:none
+}
+select:focus{border-color:#7896ff}
+button{
+ cursor:pointer;border:0;border-radius:11px;
+ padding:14px;font-weight:bold;font-size:14px
+}
+.primary{
+ width:100%;margin-top:23px;color:white;
+ background:linear-gradient(100deg,#477bff,#985cff);
+ box-shadow:0 8px 25px #765cff44
+}
+.secondary{width:100%;margin-top:12px;background:#29385c;color:white}
+.back{background:#29385c;color:white;margin-bottom:20px}
+.info{
+ padding:14px;background:#6285ff18;border:1px solid #6285ff40;
+ color:#c3d3ff;border-radius:11px;text-align:center;
+ font-size:13px;margin:17px 0
+}
+.syllabus{
+ padding:22px;margin-top:13px;border:1px solid #ffffff20;
+ border-radius:14px;text-align:center;cursor:pointer;
+ background:linear-gradient(120deg,#1c2b52,#28214e)
+}
+.syllabus:hover{border-color:#9b83ff}
+.syllabus p{font-size:11px;color:#aab6d4;margin-top:7px}
+.course{
+ padding:15px;border:1px solid #ffffff18;
+ border-radius:13px;margin:12px 0;background:#ffffff08
+}
+.course-name{font-size:14px;font-weight:bold;line-height:1.5}
+.course-code{font-size:11px;color:#9ba8c7;margin:7px 0 12px}
+.course-grid{
+ display:grid;grid-template-columns:1fr 70px 105px;
+ align-items:center;gap:8px
+}
+.course-grid select{padding:10px 5px;font-size:12px}
+.credit{
+ text-align:center;background:#263d70;padding:10px 4px;
+ border-radius:8px;font-weight:bold;color:#c5d5ff;font-size:13px
+}
+.result{
+ display:none;margin-top:20px;padding:22px;text-align:center;
+ border-radius:15px;background:#103b39;border:1px solid #3b9d7a66
+}
+.result h1{font-size:45px;color:#65edb1;margin:10px}
+.result p{font-size:13px;color:#b4e8d4}
+.notice{
+ display:none;padding:15px;background:#47331c;color:#ffe0a4;
+ border-radius:11px;font-size:13px;line-height:1.7;margin-top:15px
+}
+footer{text-align:center;color:#8491b1;font-size:11px;padding:25px}
+@media(max-width:430px){
+ .card{padding:18px}
+ .course-grid{grid-template-columns:1fr 55px 95px;gap:5px}
+ .hero h1{font-size:25px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<h1>EasyCGPA</h1>
-<p>National University GPA & CGPA Calculator</p>
+ <div class="logo">Easy<span>CGPA</span></div>
+ <div class="status">● PREMIUM</div>
 </header>
 
+<main class="main">
+
 <!-- PAGE 1 -->
-<div class="container page active" id="page1">
-<h2>Calculate Your GPA</h2>
+<section class="card page active" id="page1">
+ <div class="hero">
+  <div class="hero-icon">🎓</div>
+  <h1>Easy<span>CGPA</span></h1>
+  <p>National University GPA & CGPA Calculator</p>
+ </div>
 
-<label>Select Subject</label>
-<select id="subject">
-<option value="">Select Subject</option>
-<option>Bangla</option>
-<option>English</option>
-<option>Arabic</option>
-<option>Islamic Studies</option>
-<option>History</option>
-<option>Islamic History & Culture</option>
-<option>Philosophy</option>
-<option>Sanskrit</option>
-<option>Pali</option>
-<option>Political Science</option>
-<option>Economics</option>
-<option>Sociology</option>
-<option>Social Work</option>
-<option>Psychology</option>
-<option>Public Administration</option>
-<option>Accounting</option>
-<option>Management</option>
-<option>Marketing</option>
-<option>Finance & Banking</option>
-<option>Physics</option>
-<option>Chemistry</option>
-<option>Mathematics</option>
-<option>Statistics</option>
-<option>Botany</option>
-<option>Zoology</option>
-<option>Geography & Environment</option>
-<option>Computer Science</option>
-<option>Home Economics</option>
-</select>
+ <h2>Calculate Your GPA</h2>
+ <p class="subtitle">Select your subject and academic year</p>
 
-<label>Select Year</label>
-<select id="year">
-<option value="">Select Year</option>
-<option value="1">1st Year</option>
-<option value="2">2nd Year</option>
-<option value="3">3rd Year</option>
-<option value="4">4th Year</option>
-</select>
+ <label>Select Subject</label>
+ <select id="subject">
+  <option value="">Choose Subject</option>
+  <optgroup label="Arts & Humanities">
+   <option>Bangla</option>
+   <option>English</option>
+   <option>Arabic</option>
+   <option>Islamic Studies</option>
+   <option>History</option>
+   <option>Islamic History & Culture</option>
+   <option>Philosophy</option>
+   <option>Sanskrit</option>
+   <option>Pali</option>
+  </optgroup>
+  <optgroup label="Social Science">
+   <option>Political Science</option>
+   <option>Economics</option>
+   <option>Sociology</option>
+   <option>Social Work</option>
+   <option>Psychology</option>
+   <option>Public Administration</option>
+   <option>Geography & Environment</option>
+  </optgroup>
+  <optgroup label="Business Studies">
+   <option>Accounting</option>
+   <option>Management</option>
+   <option>Marketing</option>
+   <option>Finance & Banking</option>
+  </optgroup>
+  <optgroup label="Science">
+   <option>Physics</option>
+   <option>Chemistry</option>
+   <option>Mathematics</option>
+   <option>Statistics</option>
+   <option>Botany</option>
+   <option>Zoology</option>
+   <option>Computer Science</option>
+  </optgroup>
+ </select>
 
-<button class="primary" onclick="checkSelection()">CHECK</button>
-</div>
+ <label>Select Year</label>
+ <select id="year">
+  <option value="">Choose Year</option>
+  <option value="1">1st Year</option>
+  <option value="2">2nd Year</option>
+  <option value="3">3rd Year</option>
+  <option value="4">4th Year</option>
+ </select>
+
+ <button class="primary" onclick="checkSelection()">CHECK →</button>
+</section>
 
 <!-- PAGE 2 -->
-<div class="container page" id="page2">
-<button class="back" onclick="showPage('page1')">← Back</button>
-<h2>Select Syllabus</h2>
-<p class="info" id="selectedInfo"></p>
-<button class="primary" onclick="openCalculator('new')">নতুন সিলেবাস</button>
-<button class="secondary" onclick="openCalculator('old')">পুরাতন সিলেবাস</button>
-</div>
+<section class="card page" id="page2">
+ <button class="back" onclick="showPage('page1')">← Back</button>
+
+ <div class="hero">
+  <div class="hero-icon">📚</div>
+  <h2>Select Your Syllabus</h2>
+  <p>Choose your syllabus type</p>
+ </div>
+
+ <div class="info" id="selectedInfo"></div>
+
+ <div class="syllabus" onclick="openCalculator('new')">
+  <h3>✨ নতুন সিলেবাস</h3>
+  <p>NEW SYLLABUS</p>
+ </div>
+
+ <div class="syllabus" onclick="openCalculator('old')">
+  <h3>📘 পুরাতন সিলেবাস</h3>
+  <p>OLD SYLLABUS</p>
+ </div>
+</section>
 
 <!-- PAGE 3 -->
-<div class="container page" id="page3">
-<button class="back" onclick="showPage('page2')">← Back</button>
-<h2>GPA Calculator</h2>
-<p class="info" id="calculatorInfo"></p>
+<section class="card page" id="page3">
+ <button class="back" onclick="showPage('page2')">← Back</button>
 
-<div style="display:grid;grid-template-columns:1fr 75px 100px;gap:8px;font-weight:bold;font-size:13px">
-<span>Course Name</span><span>Credit</span><span>Grade</span>
-</div>
+ <div class="hero">
+  <div class="hero-icon">📊</div>
+  <h2>GPA Calculator</h2>
+  <p>Select grade for each course</p>
+ </div>
 
-<div id="courseList"></div>
-<div id="missingData" class="notice" style="display:none"></div>
+ <div class="info" id="calculatorInfo"></div>
 
-<button class="primary" id="calculateButton" onclick="calculateGPA()">Calculate GPA</button>
-<div class="result" id="result">
-<p>Your GPA</p>
-<h1 id="gpaValue">0.00</h1>
-<p id="creditValue"></p>
-</div>
-</div>
+ <div class="course-grid" style="font-size:11px;font-weight:bold;margin-bottom:12px">
+  <span>COURSE NAME</span>
+  <span>CREDIT</span>
+  <span>GRADE</span>
+ </div>
 
-<footer>EasyCGPA © 2026 | National University</footer>
+ <div id="courseList"></div>
+ <div class="notice" id="missingData"></div>
+
+ <button class="primary" id="calculateButton" onclick="calculateGPA()">
+  CALCULATE GPA
+ </button>
+
+ <button class="secondary" onclick="resetGrades()">RESET GRADES</button>
+
+ <div class="result" id="result">
+  <p>YOUR OBTAINED GPA</p>
+  <h1 id="gpaValue">0.00</h1>
+  <p id="creditValue"></p>
+ </div>
+</section>
+
+</main>
+
+<footer>EasyCGPA Premium © 2026</footer>
 
 <script>
-let subject="", year="", syllabus="";
 
-/*
-Official verified data:
-English Honours 1st Year - New Syllabus
-Source: National University official syllabus PDF
-*/
+/* VERIFIED DATA: English Honours 1st Year New Syllabus.
+Other syllabus data must be added from official NU documents. */
 
-const courseDatabase = {
-  "English": {
-    "1": {
-      "new": [
-        {code:"211101",name:"English Reading Skills",credit:4},
-        {code:"211103",name:"English Writing Skills",credit:4},
-        {code:"211105",name:"Introduction to Poetry",credit:4},
-        {code:"211107",name:"Introduction to Prose: Fiction and Non-Fiction",credit:4},
-        {code:"211009",name:"Bangla Language and Literature OR Introducing Sociology OR Introduction to Political Science (one)",credit:4},
-        {code:"219901",name:"History of Bangladesh: Language, Culture and Identity",credit:4},
-        {code:"219903",name:"Information and Communication Technology",credit:3},
-        {code:"219904",name:"Lab: Information and Communication Technology",credit:1}
-      ]
-    }
+const database = {
+ "English": {
+  "1": {
+   "new": [
+    {code:"211101",name:"English Reading Skills",credit:4},
+    {code:"211103",name:"English Writing Skills",credit:4},
+    {code:"211105",name:"Introduction to Poetry",credit:4},
+    {code:"211107",name:"Introduction to Prose: Fiction and Non-Fiction",credit:4},
+    {code:"211009",name:"Bangla Language and Literature OR Introducing Sociology OR Introduction to Political Science (one)",credit:4},
+    {code:"219901",name:"History of Bangladesh: Language, Culture and Identity",credit:4},
+    {code:"219903",name:"Information and Communication Technology",credit:3},
+    {code:"219904",name:"Lab: Information and Communication Technology",credit:1}
+   ]
   }
+ }
 };
 
 const grades = [
@@ -150,108 +267,157 @@ const grades = [
  ["C+",2.50],["C",2.25],["D",2],["F",0]
 ];
 
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+let subject = "";
+let year = "";
+let syllabus = "";
+
+function showPage(id) {
+ document.querySelectorAll(".page").forEach(page => {
+  page.classList.remove("active");
+ });
  document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function checkSelection(){
- subject=document.getElementById("subject").value;
- year=document.getElementById("year").value;
+function checkSelection() {
+ subject = document.getElementById("subject").value;
+ year = document.getElementById("year").value;
 
- if(!subject || !year){
-  alert("Please select Subject and Year");
+ if (!subject || !year) {
+  alert("Please select Subject and Year!");
   return;
  }
 
- document.getElementById("selectedInfo").innerText =
- subject+" | "+year+" Year";
+ document.getElementById("selectedInfo").textContent =
+  subject + " • " + year + " Year";
 
  showPage("page2");
 }
 
-function openCalculator(type){
- syllabus=type;
- document.getElementById("calculatorInfo").innerText =
- subject+" | "+year+" Year | "+(type==="new"?"নতুন সিলেবাস":"পুরাতন সিলেবাস");
+function openCalculator(type) {
+ syllabus = type;
 
- const list=document.getElementById("courseList");
- const notice=document.getElementById("missingData");
- const calcButton=document.getElementById("calculateButton");
- const result=document.getElementById("result");
+ document.getElementById("calculatorInfo").textContent =
+  subject + " • " + year + " Year • " +
+  (type === "new" ? "New Syllabus" : "Old Syllabus");
 
- list.innerHTML="";
- result.style.display="none";
+ const list = document.getElementById("courseList");
+ const notice = document.getElementById("missingData");
+ const calculate = document.getElementById("calculateButton");
 
- const courses=courseDatabase[subject]?.[year]?.[type];
+ list.innerHTML = "";
+ document.getElementById("result").style.display = "none";
 
- if(!courses){
-  notice.style.display="block";
-  notice.innerHTML =
-   "এই Subject, Year ও Syllabus-এর যাচাইকৃত Course ও Credit এখনো ডেটাবেসে যোগ করা হয়নি। ভুল তথ্য না দেখানোর জন্য কোর্স দেখানো হচ্ছে না।";
-  calcButton.disabled=true;
-  calcButton.style.opacity=".5";
+ const courses = database[subject]?.[year]?.[type];
+
+ if (!courses || courses.length === 0) {
+  notice.style.display = "block";
+  notice.textContent =
+   "এই Subject, Year ও Syllabus-এর যাচাইকৃত Course Name ও Credit এখনো ডেটাবেসে যোগ করা হয়নি। অফিসিয়াল তথ্য যোগ হলে এখানে অটোমেটিক দেখাবে।";
+  calculate.disabled = true;
+  calculate.style.opacity = ".45";
+  showPage("page3");
   return;
  }
 
- notice.style.display="none";
- calcButton.disabled=false;
- calcButton.style.opacity="1";
+ notice.style.display = "none";
+ calculate.disabled = false;
+ calculate.style.opacity = "1";
 
- courses.forEach((course,index)=>{
-  const div=document.createElement("div");
-  div.className="course";
+ courses.forEach((course,index) => {
+  const div = document.createElement("div");
+  div.className = "course";
 
-  const options=grades.map(g=>
-   `<option value="${g[1]}">${g[0]} (${g[1].toFixed(2)})</option>`
-  ).join("");
+  const name = document.createElement("div");
+  name.className = "course-name";
+  name.textContent = (index+1) + ". " + course.name;
 
-  div.innerHTML=`
-   <div class="course-name">${index+1}. ${course.name}</div>
-   <div class="course-meta">Course Code: ${course.code} | Credit: ${course.credit}</div>
-   <div style="display:grid;grid-template-columns:1fr 75px 100px;gap:8px;align-items:center">
-    <span style="font-size:12px;color:#64748b">Grade নির্বাচন করুন</span>
-    <span style="font-weight:bold">${course.credit}</span>
-    <select class="grade">
-     <option value="">Grade</option>
-     ${options}
-    </select>
-   </div>
-  `;
+  const code = document.createElement("div");
+  code.className = "course-code";
+  code.textContent = "Course Code: " + course.code;
 
-  div.dataset.credit=course.credit;
+  const grid = document.createElement("div");
+  grid.className = "course-grid";
+
+  const gradeLabel = document.createElement("span");
+  gradeLabel.style.cssText = "font-size:11px;color:#9ba8c7";
+  gradeLabel.textContent = "Select Grade";
+
+  const credit = document.createElement("div");
+  credit.className = "credit";
+  credit.textContent = course.credit;
+
+  const grade = document.createElement("select");
+  grade.className = "grade";
+
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "Grade";
+  grade.appendChild(first);
+
+  grades.forEach(item => {
+   const option = document.createElement("option");
+   option.value = item[1];
+   option.textContent = item[0] + " (" + item[1].toFixed(2) + ")";
+   grade.appendChild(option);
+  });
+
+  grid.append(gradeLabel,credit,grade);
+  div.append(name,code,grid);
+  div.dataset.credit = course.credit;
   list.appendChild(div);
  });
+
+ showPage("page3");
 }
 
-function calculateGPA(){
- const rows=document.querySelectorAll(".course");
- let points=0,credits=0;
+function calculateGPA() {
+ const rows = document.querySelectorAll("#courseList .course");
 
- for(const row of rows){
-  const grade=row.querySelector(".grade").value;
-  const credit=Number(row.dataset.credit);
+ if (!rows.length) {
+  alert("No course data available.");
+  return;
+ }
 
-  if(grade===""){
-   alert("প্রতিটি Course-এর Grade নির্বাচন করুন");
+ let totalPoints = 0;
+ let totalCredits = 0;
+
+ for (const row of rows) {
+  const grade = row.querySelector(".grade").value;
+  const credit = Number(row.dataset.credit);
+
+  if (grade === "") {
+   alert("Please select every course grade!");
    return;
   }
 
-  points+=Number(grade)*credit;
-  credits+=credit;
+  totalPoints += Number(grade) * credit;
+  totalCredits += credit;
  }
 
- if(!credits){
-  alert("Course data পাওয়া যায়নি");
-  return;
- }
+ if (!totalCredits) return;
 
- const gpa=points/credits;
- document.getElementById("gpaValue").innerText=gpa.toFixed(2);
- document.getElementById("creditValue").innerText="Total Credit: "+credits;
- document.getElementById("result").style.display="block";
+ const gpa = totalPoints / totalCredits;
+
+ document.getElementById("gpaValue").textContent = gpa.toFixed(2);
+ document.getElementById("creditValue").textContent =
+  "Total Credit: " + totalCredits;
+
+ document.getElementById("result").style.display = "block";
+ document.getElementById("result").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
 }
+
+function resetGrades() {
+ document.querySelectorAll(".grade").forEach(select => {
+  select.value = "";
+ });
+
+ document.getElementById("result").style.display = "none";
+}
+
 </script>
 </body>
 </html>
