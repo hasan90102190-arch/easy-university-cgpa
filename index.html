@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy University CGPA Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#17243a}
+header{background:linear-gradient(120deg,#1558c0,#2687ed);color:white;padding:35px 18px;text-align:center}
+header h1{margin:0 0 10px}
+main{max-width:750px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:18px;box-shadow:0 5px 22px #0001;margin-bottom:20px}
+.tabs{display:flex;gap:10px}
+button{border:0;padding:12px;border-radius:9px;background:#1769e0;color:white;font-weight:bold;cursor:pointer}
+.tabs button{flex:1;background:#eaf2ff;color:#1769e0}
+.tabs button.active{background:#1769e0;color:white}
+input,select{width:100%;padding:11px;border:1px solid #ccd6e5;border-radius:8px;background:white}
+.course{display:grid;grid-template-columns:1fr 90px 100px 35px;gap:7px;margin:10px 0}
+.remove{background:#ffe5e5;color:#b22;padding:8px}
+.result{background:#eaf2ff;padding:18px;border-radius:12px;text-align:center;margin-top:18px}
+.result strong{font-size:30px;color:#1769e0}
+.hidden{display:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.note{font-size:12px;color:#68778d}
+@media(max-width:500px){.course{grid-template-columns:1fr 65px 75px 30px;gap:4px}.course input,.course select{padding:9px 4px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 Easy CGPA Calculator</h1>
+<p>University GPA & CGPA Calculator</p>
+<p>Calculate Your Result Easily</p>
+</header>
+<main>
+<div class="card">
+<div class="tabs">
+<button id="gradeTab" class="active" onclick="mode('grade')">Grade GPA</button>
+<button id="creditTab" onclick="mode('credit')">Credit CGPA</button>
+</div>
+
+<section id="gradePanel">
+<h2>Grade Based GPA</h2>
+<p class="note">সব কোর্সের ওজন সমান ধরা হবে।</p>
+<div id="gradeRows"></div>
+<div class="actions">
+<button onclick="addRow('gradeRows',false)">+ Add Course</button>
+<button onclick="calcGrade()">Calculate GPA</button>
+</div>
+<div class="result">
+Your GPA<br><strong id="gpa">0.00</strong>
+</div>
+</section>
+
+<section id="creditPanel" class="hidden">
+<h2>Credit Based CGPA</h2>
+<p>Previous Semester Information (Optional)</p>
+<input id="oldCredit" type="number" min="0" placeholder="Previous completed credits">
+<br><br>
+<input id="oldCgpa" type="number" min="0" max="10" step=".01" placeholder="Previous CGPA">
+<br><br>
+<div id="creditRows"></div>
+<div class="actions">
+<button onclick="addRow('creditRows',true)">+ Add Course</button>
+<button onclick="calcCredit()">Calculate CGPA</button>
+</div>
+<div class="result">
+Semester GPA<br><strong id="semester">0.00</strong>
+<br><br>
+Overall CGPA<br><strong id="overall">0.00</strong>
+</div>
+</section>
+</div>
+
+<div class="card">
+<h3>Grade Point Scale</h3>
+<p>A+ = 4.00 | A = 3.75 | A- = 3.50</p>
+<p>B+ = 3.25 | B = 3.00 | B- = 2.75</p>
+<p>C+ = 2.50 | C = 2.25 | D = 2.00 | F = 0.00</p>
+<p class="note">ডিফল্ট ৪.০০ স্কেল। বিশ্ববিদ্যালয়ভেদে গ্রেড পয়েন্ট আলাদা হতে পারে।</p>
+</div>
+</main>
+<script>
+const points={
+"A+":4,"A":3.75,"A-":3.5,
+"B+":3.25,"B":3,"B-":2.75,
+"C+":2.5,"C":2.25,"D":2,"F":0
+};
+
+function mode(type){
+document.getElementById("gradePanel").classList.toggle("hidden",type!=="grade");
+document.getElementById("creditPanel").classList.toggle("hidden",type!=="credit");
+document.getElementById("gradeTab").classList.toggle("active",type==="grade");
+document.getElementById("creditTab").classList.toggle("active",type==="credit");
+}
+
+function addRow(container,credit){
+let row=document.createElement("div");
+row.className="course";
+row.innerHTML=`
+<input class="name" placeholder="Course name">
+${credit?'<input class="credit" type="number" min="0.01" step="0.01" value="3" placeholder="Credit">':'<span></span>'}
+<select class="grade">
+${Object.keys(points).map(g=>`<option value="${g}">${g}</option>`).join("")}
+</select>
+<button class="remove" onclick="this.parentElement.remove()">×</button>
+`;
+document.getElementById(container).appendChild(row);
+}
+
+function calcGrade(){
+let rows=document.querySelectorAll("#gradeRows .course");
+if(!rows.length)return alert("Add a course first");
+let total=0;
+rows.forEach(r=>total+=points[r.querySelector(".grade").value]);
+document.getElementById("gpa").textContent=(total/rows.length).toFixed(2);
+}
+
+function calcCredit(){
+let rows=document.querySelectorAll("#creditRows .course");
+if(!rows.length)return alert("Add a course first");
+let credits=0,weighted=0;
+for(let r of rows){
+let c=Number(r.querySelector(".credit").value);
+if(!Number.isFinite(c)||c<=0)return alert("Enter valid course credits");
+credits+=c;
+weighted+=c*points[r.querySelector(".grade").value];
+}
+let semester=weighted/credits;
+let oldC=Number(document.getElementById("oldCredit").value)||0;
+let oldG=document.getElementById("oldCgpa").value;
+let overall=semester;
+if(oldG!==""){
+let g=Number(oldG);
+if(g<0||g>10||oldC<=0)return alert("Enter valid previous CGPA and credits");
+overall=(g*oldC+weighted)/(oldC+credits);
+}
+document.getElementById("semester").textContent=semester.toFixed(2);
+document.getElementById("overall").textContent=overall.toFixed(2);
+}
+
+for(let i=0;i<3;i++){
+addRow("gradeRows",false);
+addRow("creditRows",true);
+}
+</script>
+</body>
+</html>
