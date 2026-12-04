@@ -3,503 +3,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EasyCGPA</title>
+<title>EasyCGPA – NU Honours GPA Calculator</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}
-header{background:#14213d;color:white;text-align:center;padding:22px}
+body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:#14213d;color:#fff;text-align:center;padding:22px 14px}
+header h1{margin:0 0 7px;font-size:26px}
+header p{margin:0;color:#d9e4f5}
 main{max-width:850px;margin:22px auto;padding:0 14px}
-.panel{background:white;border:1px solid #e1e6ef;border-radius:12px;padding:18px;margin-bottom:16px}
-h2{font-size:20px}
-label{display:block;font-weight:bold;margin:12px 0 6px}
-select,button{width:100%;padding:12px;border:1px solid #cbd3df;border-radius:8px;font-size:16px}
-button{background:#1769d2;color:white;border:0;margin-top:16px;cursor:pointer}
+.panel{background:#fff;border:1px solid #e1e6ef;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #14213d0b}
+h2{font-size:20px;margin:0 0 16px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+select,button{width:100%;padding:12px;border:1px solid #cbd3df;border-radius:8px;font-size:16px;background:#fff;color:#172033}
+button{background:#1769d2;color:#fff;border:0;font-weight:700;cursor:pointer;margin-top:16px}
+button:hover{background:#1057b5}
+button.secondary{background:#e9eef7;color:#172033}
 .hidden{display:none!important}
+.note{background:#fff8e6;border:1px solid #f0d58a;border-radius:8px;padding:12px;line-height:1.5}
 .small{font-size:13px;color:#667085;line-height:1.5}
-.course{display:grid;grid-template-columns:minmax(0,1fr) 90px 125px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f4}
-.course-name{font-weight:bold;overflow-wrap:anywhere}
+.course{display:grid;grid-template-columns:minmax(0,1fr) 100px 125px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f4}
+.course:last-child{border-bottom:0}
+.course-name{font-weight:700;overflow-wrap:anywhere}
 .course-meta{font-size:12px;color:#667085;margin-top:4px}
-.summary{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.course select{padding:9px;font-size:14px}
+.result{font-size:22px;font-weight:700;color:#1769d2}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .summary>div{flex:1;min-width:130px;background:#f3f7ff;padding:12px;border-radius:8px}
-.summary strong{display:block;font-size:20px;margin-top:5px}
-.result{color:#1769d2}
+.summary strong{display:block;font-size:19px;margin-top:5px}
 .alt-group{border:1px solid #e1e6ef;border-radius:9px;padding:12px;margin:10px 0}
-@media(max-width:560px){
-.course{grid-template-columns:1fr 85px}
-.course select{grid-column:1/-1}
-}
+.alt-grade{margin-top:9px}
+.cgpa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cgpa-year{border:1px solid #e1e6ef;border-radius:9px;padding:12px}
+.cgpa-year label{margin-top:6px}
+.cgpa-year input{width:100%;padding:10px;border:1px solid #cbd3df;border-radius:8px;font-size:16px}
+@media(max-width:460px){.cgpa-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.course{grid-template-columns:minmax(0,1fr) 85px}.course select{grid-column:1/-1}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>EasyCGPA</h1>
 <p>জাতীয় বিশ্ববিদ্যালয় • Honours GPA Calculator</p>
 </header>
-
 <main>
-
 <section class="panel" id="step1">
 <h2>১ম ধাপ: বিষয় ও বর্ষ নির্বাচন</h2>
-
-<label>Select Subject</label>
-<select id="subject">
-<option value="">বিষয় নির্বাচন করুন</option>
-</select>
-
-<label>Select Year</label>
+<label for="subject">Select Subject</label>
+<select id="subject"><option value="">বিষয় নির্বাচন করুন</option></select>
+<label for="year">Select Year</label>
 <select id="year">
 <option value="">বর্ষ নির্বাচন করুন</option>
-<option value="1">১ম বর্ষ</option>
-<option value="2">২য় বর্ষ</option>
-<option value="3">৩য় বর্ষ</option>
-<option value="4">৪র্থ বর্ষ</option>
+<option value="1">১ম বর্ষ</option><option value="2">২য় বর্ষ</option>
+<option value="3">৩য় বর্ষ</option><option value="4">৪র্থ বর্ষ</option>
 </select>
-
-<button id="check">CHECK</button>
+<button id="check" type="button">CHECK</button>
+<p class="small">বিষয় ও বর্ষ নির্বাচন করে CHECK চাপুন।</p>
 </section>
 
 <section class="panel hidden" id="stepSyllabus">
 <h2>সিলেবাস নির্বাচন</h2>
 <p id="selectionText"></p>
-
-<label>সিলেবাস</label>
+<label for="syllabus">সিলেবাস</label>
 <select id="syllabus">
 <option value="">সিলেবাস নির্বাচন করুন</option>
 <option value="old">পুরাতন সিলেবাস</option>
-<option value="new">নতুন সিলেবাস</option>
+<option value="new">নতুন সিলেবাস (যাচাইকৃত যেখানে পাওয়া গেছে)</option>
 </select>
-
-<button id="load">পরবর্তী</button>
-<button id="syllabusBack" style="background:#e9eef7;color:#172033">পেছনে যান</button>
+<button id="load" type="button">পরবর্তী</button>
+<button id="syllabusBack" class="secondary" type="button">পেছনে যান</button>
 </section>
 
 <section class="panel hidden" id="stepCourses">
 <h2 id="courseHeading">Course Details</h2>
 <div id="courseList"></div>
-
 <div class="summary">
-<div>মোট ক্রেডিট<strong id="totalCredits">0</strong></div>
+<div>অর্জিত ক্রেডিট<strong id="totalCredits">0</strong></div>
 <div>প্রাপ্ত GPA<strong class="result" id="gpa">—</strong></div>
 </div>
+<p id="status" class="small" aria-live="polite"></p>
+<button id="back" type="button">নতুন বিষয় নির্বাচন</button>
+</section>
 
-<p id="status" class="small"></p>
-<button id="back">নতুন বিষয় নির্বাচন</button>
+<section class="panel" id="cgpaPanel">
+<h2>চার বছরের CGPA হিসাব</h2>
+<p class="small">প্রতিটি বর্ষের GPA ও ওই বর্ষে অর্জিত ক্রেডিট লিখুন। কোনো বর্ষের ফল এখনো না থাকলে ঘর ফাঁকা রাখুন। চার বর্ষের সব তথ্য দিলে চূড়ান্ত CGPA পাওয়া যাবে।</p>
+<div class="cgpa-grid">
+ <div class="cgpa-year"><strong>১ম বর্ষ</strong><label for="gpa1">GPA</label><input id="gpa1" type="number" min="0" max="4" step="0.01" placeholder="যেমন 3.25"><label for="credit1">অর্জিত ক্রেডিট</label><input id="credit1" type="number" min="0.01" step="0.01" placeholder="যেমন 32"></div>
+ <div class="cgpa-year"><strong>২য় বর্ষ</strong><label for="gpa2">GPA</label><input id="gpa2" type="number" min="0" max="4" step="0.01" placeholder="যেমন 3.40"><label for="credit2">অর্জিত ক্রেডিট</label><input id="credit2" type="number" min="0.01" step="0.01" placeholder="যেমন 32"></div>
+ <div class="cgpa-year"><strong>৩য় বর্ষ</strong><label for="gpa3">GPA</label><input id="gpa3" type="number" min="0" max="4" step="0.01" placeholder="যেমন 3.50"><label for="credit3">অর্জিত ক্রেডিট</label><input id="credit3" type="number" min="0.01" step="0.01" placeholder="যেমন 32"></div>
+ <div class="cgpa-year"><strong>৪র্থ বর্ষ</strong><label for="gpa4">GPA</label><input id="gpa4" type="number" min="0" max="4" step="0.01" placeholder="যেমন 3.60"><label for="credit4">অর্জিত ক্রেডিট</label><input id="credit4" type="number" min="0.01" step="0.01" placeholder="যেমন 40"></div>
+</div>
+<div class="summary">
+ <div>মোট অর্জিত ক্রেডিট<strong id="cgpaCredits">0</strong></div>
+ <div>বর্তমান CGPA<strong class="result" id="cgpaResult">—</strong></div>
+</div>
+<p id="cgpaStatus" class="small" aria-live="polite">GPA ও ক্রেডিট লিখলে হিসাব স্বয়ংক্রিয়ভাবে হবে।</p>
+<button id="clearCgpa" class="secondary" type="button">CGPA ঘরগুলো মুছুন</button>
 </section>
 
 <section class="panel">
 <h2>গ্রেড পয়েন্ট</h2>
-<p class="small">
-A+ = 4.00<br>
-A = 3.75<br>
-A- = 3.50<br>
-B+ = 3.25<br>
-B = 3.00<br>
-B- = 2.75<br>
-C+ = 2.50<br>
-C = 2.25<br>
-D = 2.00<br>
-F = 0.00
-</p>
+<p class="small">A+ = 4.00, A = 3.75, A− = 3.50, B+ = 3.25, B = 3.00, B− = 2.75, C+ = 2.50, C = 2.25, D = 2.00, F = 0.00</p>
 </section>
-
+<section class="panel note">
+<strong>গুরুত্বপূর্ণ:</strong> Subject তালিকায় বিষয় নির্বাচন করা গেলেও সব বিষয়ের সব বর্ষের কোর্স ডেটা এখনো এই ফাইলে নেই। বর্তমানে কেবল যাচাইকৃত কিছু নতুন সিলেবাসের ডেটা যুক্ত আছে। পুরাতন সিলেবাস বা ডেটা অনুপস্থিত থাকলে অ্যাপ তা স্পষ্টভাবে জানাবে—কোনো কোর্স বা ক্রেডিট বানিয়ে দেখাবে না।
+</section>
 </main>
-
 <script>
 "use strict";
 
 const DB = {
-
-"Management":{
-"2":{
-new:{
-courses:[
-["8222651","Principles of Accounting",4],
-["8222653","Principles of Marketing",4],
-["8222655","Principles of Finance",4],
-["8222657","Organizational Behaviour",4],
-["8222659","Legal Environment of Business",4],
-["8222661","Macroeconomics",4],
-["8221171","Functional English",4],
-["8226601","Applied ICT Theory",3],
-["8226602","Practical Applied ICT",1],
-["8222664","Viva Management",2]
-]
-}
-}
-},
-
-"Sociology":{
-"2":{
-new:{
-courses:[
-["8222051","Sociology of Gender",4],
-["8222053","Rural Sociology",4],
-["8222055","Social Statistics",4],
-["8222057","Research Methodology",4],
-["8222065","Social Psychology",4],
-["8226601","Applied ICT Theory",3],
-["8226602","Practical Applied ICT",1],
-["8221171","Functional English",4],
-["8222060","Viva Sociology",2]
-],
-groups:[
-{
-label:"নিচের যেকোনো একটি কোর্স নির্বাচন করুন",
-options:[
-["8222059","Bangladesh Economy",4],
-["8222159","Social Work Practice",4]
-]
-}
-]
-}
-}
-},
-
-"Islamic History & Culture":{
-"2":{
-new:{
-courses:[
-["8221651","History of Muslim Rule in Syria, Egypt and North Africa",4],
-["8221653","History of Sultanate and Mughal Rule in India",4],
-["8221655","History of Bengal up to 1338",4],
-["8221657","History of Bengal (1338–1757)",4],
-["8221171","Functional English",4],
-["8226601","Applied ICT",3],
-["8226602","Practical Applied ICT",1],
-["8221662","Viva Islamic History and Culture",2]
-],
-groups:[
-{
-label:"Allied course: যেকোনো একটি",
-options:[
-["8222059","Sociology of Bangladesh",4],
-["8222159","Social Work Practice",4]
-]
-},
-{
-label:"Allied course: যেকোনো একটি",
-options:[
-["8222259","Bangladesh Economy",4],
-["8241661","Islamic Economic System",4]
-]
-}
-]
-}
-}
-},
-
-"Philosophy":{
-"2":{
-new:{
-courses:[
-["8221751","History of Western Philosophy Modern",4],
-["8221753","Muslim Philosophy",4],
-["8221755","Indian Philosophy Atheistic School",4],
-["8221757","General Logic",4],
-["8221171","Functional English",4],
-["8226601","Applied ICT",3],
-["8226602","Practical Applied ICT",1],
-["8221762","Viva Philosophy",2]
-],
-groups:[
-{
-label:"Allied course: যেকোনো একটি",
-options:[
-["8222059","Sociology of Bangladesh",4],
-["8222159","Social Work Practice",4]
-]
-},
-{
-label:"Allied course: যেকোনো একটি",
-options:[
-["8222259","Bangladesh Economy",4],
-["8221863","Economic History of Islam",4]
-]
-}
-]
-}
-}
-},
-
-"History":{
-"2":{
-new:{
-courses:[
-["8221551","History of Bengal 1204–1757",4],
-["8221553","History of South Asia 1526–1857",4],
-["8221555","History of Ancient Civilization",4],
-["8221557","History of Europe 1453–1815",4],
-["8221565","Bangla Language and Literature",4],
-["8221763","Fundamentals of Philosophy",4],
-["8221171","Functional English",4],
-["8226601","Applied ICT",3],
-["8226602","Practical Applied ICT",1],
-["8221560","Viva History",2]
-]
-}
-}
-},
-
-"Botany":{
-"1":{
-new:{
-courses:[
-["213001","Microbiology",4],
-["213003","Mycology",4],
-["213005","Phycology",4],
-["213006","Practical Microbiology Mycology and Phycology",4],
-["212807","Chemistry I",4],
-["212808","Chemistry I Practical",2],
-["213107","Zoology I",4],
-["213108","Zoology Practical I",2],
-["219901","History of Bangladesh Language Culture and Identity",4],
-["219903","Information and Communication Technology",3],
-["219904","ICT Lab",1]
-]
-}
-}
-}
-
+ "Management": {
+  "2": {new:{courses:[
+   ["8222651","Principles of Accounting",4],["8222653","Principles of Marketing",4],
+   ["8222655","Principles of Finance",4],["8222657","Organizational Behaviour",4],
+   ["8222659","Legal Environment of Business",4],["8222661","Macroeconomics",4],
+   ["8221171","Functional English",4],["8226601","Applied Information and Communication Technology (Theory)",3],
+   ["8226602","Practical: Applied ICT",1],["8222664","Viva (Management)",2]
+  ]}}
+ },
+ "Sociology": {
+  "2": {new:{courses:[
+   ["8222051","Sociology of Gender",4],["8222053","Rural Sociology",4],
+   ["8222055","Social Statistics",4],["8222057","Research Methodology",4],
+   ["8222065","Social Psychology",4],["8226601","Applied ICT (Theory)",3],
+   ["8226602","Practical: Applied ICT",1],["8221171","Functional English",4],
+   ["8222060","Viva Sociology",2]
+  ],groups:[
+   {label:"নিচের যেকোনো একটি কোর্স নির্বাচন করুন",options:[
+    ["8222059","Bangladesh Economy",4],["8222159","Social Work Practice",4]
+   ]}
+  ]}}
+ },
+ "Islamic History & Culture": {
+  "2": {new:{courses:[
+   ["8221651","History of the Muslim Rule in Syria, Egypt and North Africa (Fatimids, Ayyubids and Mamluks)",4],
+   ["8221653","History of Sultanate and Mughal Rule in India (712–1857)",4],
+   ["8221655","History of Bengal up to 1338",4],["8221657","History of Bengal (1338–1757)",4],
+   ["8221171","Functional English",4],["8226601","Applied ICT",3],
+   ["8226602","Practical: Applied ICT",1],["8221662","Viva Islamic History and Culture",2]
+  ],groups:[
+   {label:"Allied course: যেকোনো একটি",options:[["8222059","Sociology of Bangladesh",4],["8222159","Social Work Practice",4]]},
+   {label:"Allied course: যেকোনো একটি",options:[["8222259","Bangladesh Economy",4],["8241661","Islamic Economic System",4]]}
+  ]}}
+ },
+ "Philosophy": {
+  "2": {new:{courses:[
+   ["8221751","History of Western Philosophy (Modern)",4],["8221753","Muslim Philosophy",4],
+   ["8221755","Indian Philosophy: Atheistic School",4],["8221757","General Logic",4],
+   ["8221171","Functional English",4],["8226601","Applied ICT",3],
+   ["8226602","Practical: Applied ICT",1],["8221762","Viva-Voce (Philosophy)",2]
+  ],groups:[
+   {label:"Allied course: যেকোনো একটি",options:[["8222059","Sociology of Bangladesh",4],["8222159","Social Work Practice",4]]},
+   {label:"Allied course: যেকোনো একটি",options:[["8222259","Bangladesh Economy",4],["8221863","Economic History of Islam",4]]}
+  ]}}
+ },
+ "History": {
+  "1": {new:{
+   courses:[
+    ["211503","Introduction to History and Historiography",4],
+    ["211505","History of Bengal (from earliest time to 1204)",4],
+    ["211507","History of South Asia upto 1526 (Selected Topics)",4],
+    ["211509","Political and Cultural History of Islam upto 1258",4],
+    ["219901","History of Bangladesh: Language, Culture and Identity",4],
+    ["219903","Information and Communication Technology",3],
+    ["219904","Lab: Information and Communication Technology",1]
+   ],
+   groups:[
+    {label:"Allied course: নিচের যেকোনো একটি",options:[
+     ["212009","Introducing Sociology",4],
+     ["211909","Introduction to Political Science",4],
+     ["212209","Principles of Economics",4]
+    ]}
+   ]
+  }},
+  "2": {new:{courses:[
+   ["8221551","History of Bengal, 1204–1757",4],["8221553","History of South Asia, 1526–1857",4],
+   ["8221555","History of Ancient Civilization",4],["8221557","History of Europe, 1453–1815",4],
+   ["8221565","Bangla Language and Literature",4],["8221763","Fundamentals of Philosophy",4],
+   ["8221171","Functional English",4],["8226601","Applied ICT",3],
+   ["8226602","Practical: Applied ICT",1],["8221560","Viva-voce (History)",2]
+  ]}}
+ },
+ "Botany": {
+  "1": {new:{courses:[
+   ["213001","Microbiology",4],["213003","Mycology",4],["213005","Phycology",4],
+   ["213006","Practical-I (Microbiology, Mycology and Phycology)",4],
+   ["212807","Chemistry-I",4],["212808","Chemistry-I Practical",2],
+   ["213107","Zoology-I",4],["213108","Zoology Practical-I",2],
+   ["219901","History of Bangladesh: Language, Culture and Identity",4],
+   ["219903","Information and Communication Technology",3],
+   ["219904","Lab: Information and Communication Technology",1]
+  ]}}
+ }
 };
 
-const SUBJECTS=[
-"Bangla","English","Arabic","Sanskrit","Pali",
-"History","Philosophy","Islamic Studies",
-"Islamic History & Culture","Music","Economics",
-"Political Science","Social Work","Sociology",
-"Anthropology","Management","Finance & Banking",
-"Marketing","Accounting","Statistics","Mathematics",
-"Physics","Chemistry","Botany","Zoology",
-"Geography & Environment","Psychology","Home Economics",
-"Library and Information Science","Computer Science",
-"Biochemistry and Molecular Biology",
-"Tourism and Hospitality Management"
+// The current 32-item subject menu is retained; course availability is controlled separately by DB.
+const SUBJECTS = [
+ "Bangla","English","Arabic","Sanskrit","Pali","History","Philosophy",
+ "Islamic Studies","Islamic History & Culture","Music","Economics","Political Science",
+ "Social Work","Sociology","Anthropology","Management","Finance & Banking",
+ "Marketing","Accounting","Statistics","Mathematics","Physics","Chemistry",
+ "Botany","Zoology","Geography & Environment","Psychology","Home Economics",
+ "Library and Information Science","Computer Science","Biochemistry and Molecular Biology",
+ "Tourism and Hospitality Management"
 ];
 
-const grades={
-"A+":4,"A":3.75,"A-":3.5,
-"B+":3.25,"B":3,"B-":2.75,
-"C+":2.5,"C":2.25,"D":2,"F":0
-};
+const gradePoints = {"A+":4,"A":3.75,"A-":3.5,"B+":3.25,"B":3,"B-":2.75,"C+":2.5,"C":2.25,"D":2,"F":0};
+const subjectEl = document.getElementById("subject");
+const yearEl = document.getElementById("year");
+const step1 = document.getElementById("step1");
+const stepSyllabus = document.getElementById("stepSyllabus");
+const stepCourses = document.getElementById("stepCourses");
+const syllabusEl = document.getElementById("syllabus");
+let activeData = null;
 
-const subjectEl=document.getElementById("subject");
-const yearEl=document.getElementById("year");
-const syllabusEl=document.getElementById("syllabus");
-
-const step1=document.getElementById("step1");
-const stepSyllabus=document.getElementById("stepSyllabus");
-const stepCourses=document.getElementById("stepCourses");
-
-let activeData=null;
-
-SUBJECTS.forEach(name=>{
-const option=document.createElement("option");
-option.value=name;
-option.textContent=name;
-subjectEl.appendChild(option);
+SUBJECTS.forEach(name => {
+ const option = document.createElement("option");
+ option.value = name;
+ option.textContent = name;
+ subjectEl.appendChild(option);
 });
 
-function showOnly(section){
-[step1,stepSyllabus,stepCourses].forEach(el=>{
-el.classList.add("hidden");
-});
-section.classList.remove("hidden");
+function showOnly(section) {
+ [step1,stepSyllabus,stepCourses].forEach(el => el.classList.add("hidden"));
+ section.classList.remove("hidden");
 }
 
-document.getElementById("check").onclick=()=>{
-if(!subjectEl.value||!yearEl.value){
-alert("বিষয় ও বর্ষ নির্বাচন করুন");
-return;
-}
-
-document.getElementById("selectionText").textContent=
-subjectEl.value+" — "+
-yearEl.options[yearEl.selectedIndex].text;
-
-syllabusEl.value="";
-showOnly(stepSyllabus);
-};
-
-document.getElementById("syllabusBack").onclick=()=>{
-showOnly(step1);
-};
-
-document.getElementById("load").onclick=()=>{
-const syllabus=syllabusEl.value;
-
-if(!syllabus){
-alert("সিলেবাস নির্বাচন করুন");
-return;
-}
-
-const entry=DB[subjectEl.value]?.[yearEl.value]?.[syllabus];
-
-if(!entry){
-alert("এই বিষয়, বর্ষ ও সিলেবাসের যাচাইকৃত Course Data এখনো যুক্ত করা হয়নি।");
-return;
-}
-
-activeData=entry;
-renderCourses(syllabus);
-showOnly(stepCourses);
-};
-
-function makeGradeSelect(className,credit){
-const select=document.createElement("select");
-select.className=className;
-select.dataset.credit=credit;
-
-const first=document.createElement("option");
-first.value="";
-first.textContent="Grade নির্বাচন";
-select.appendChild(first);
-
-Object.keys(grades).forEach(grade=>{
-const option=document.createElement("option");
-option.value=grade;
-option.textContent=grade;
-select.appendChild(option);
+document.getElementById("check").addEventListener("click", () => {
+ if (!subjectEl.value || !yearEl.value) {
+  alert("বিষয় ও বর্ষ নির্বাচন করুন।");
+  return;
+ }
+ document.getElementById("selectionText").textContent =
+  subjectEl.value + " — " + yearEl.options[yearEl.selectedIndex].text;
+ syllabusEl.value = "";
+ showOnly(stepSyllabus);
 });
 
-select.onchange=calculateGPA;
-return select;
-}
+document.getElementById("syllabusBack").addEventListener("click", () => showOnly(step1));
 
-function renderCourses(syllabus){
-const host=document.getElementById("courseList");
-host.replaceChildren();
-
-document.getElementById("courseHeading").textContent=
-subjectEl.value+" — "+
-yearEl.options[yearEl.selectedIndex].text+
-(syllabus==="new"?" — নতুন সিলেবাস":" — পুরাতন সিলেবাস");
-
-activeData.courses.forEach(([code,name,credit])=>{
-const row=document.createElement("div");
-row.className="course";
-
-const info=document.createElement("div");
-const courseName=document.createElement("div");
-courseName.className="course-name";
-courseName.textContent=name;
-
-const meta=document.createElement("div");
-meta.className="course-meta";
-meta.textContent="কোর্স কোড: "+code;
-
-info.append(courseName,meta);
-
-const creditLabel=document.createElement("div");
-creditLabel.textContent=credit+" ক্রেডিট";
-
-row.append(info,creditLabel,makeGradeSelect("grade",credit));
-host.appendChild(row);
+document.getElementById("load").addEventListener("click", () => {
+ const syllabus = syllabusEl.value;
+ if (!syllabus) {
+  alert("পুরাতন অথবা নতুন সিলেবাস নির্বাচন করুন।");
+  return;
+ }
+ const entry = DB[subjectEl.value]?.[yearEl.value]?.[syllabus];
+ if (!entry) {
+  alert("এই বিষয়, বর্ষ ও সিলেবাসের যাচাইকৃত Course Data এখনো যুক্ত করা হয়নি। ভুল তথ্য দেখানোর পরিবর্তে তালিকা দেখানো বন্ধ রাখা হয়েছে।");
+  return;
+ }
+ activeData = entry;
+ renderCourses(syllabus);
+ showOnly(stepCourses);
 });
 
-(activeData.groups||[]).forEach((group,index)=>{
-const wrap=document.createElement("div");
-wrap.className="alt-group";
+function makeGradeSelect(className, credit) {
+ const select = document.createElement("select");
+ select.className = className;
+ select.dataset.credit = String(credit);
+ const placeholder = document.createElement("option");
+ placeholder.value = "";
+ placeholder.textContent = "Grade নির্বাচন";
+ select.appendChild(placeholder);
+ Object.keys(gradePoints).forEach(grade => {
+  const option = document.createElement("option");
+  option.value = grade;
+  option.textContent = grade;
+  select.appendChild(option);
+ });
+ select.addEventListener("change", calculateGPA);
+ return select;
+}
 
-const title=document.createElement("div");
-title.className="course-name";
-title.textContent=group.label;
+function renderCourses(syllabus) {
+ const host = document.getElementById("courseList");
+ host.replaceChildren();
+ document.getElementById("courseHeading").textContent =
+  subjectEl.value + " — " + yearEl.options[yearEl.selectedIndex].text +
+  (syllabus === "new" ? " — নতুন সিলেবাস" : " — পুরাতন সিলেবাস");
 
-const choice=document.createElement("select");
-choice.className="alternative";
-choice.dataset.group=index;
+ activeData.courses.forEach(([code,name,credit]) => {
+  const row = document.createElement("div");
+  row.className = "course";
+  const info = document.createElement("div");
+  const courseName = document.createElement("div");
+  courseName.className = "course-name";
+  courseName.textContent = name;
+  const meta = document.createElement("div");
+  meta.className = "course-meta";
+  meta.textContent = "কোর্স কোড: " + code;
+  info.append(courseName,meta);
+  const creditLabel = document.createElement("div");
+  creditLabel.textContent = credit + " ক্রেডিট";
+  row.append(info,creditLabel,makeGradeSelect("grade",credit));
+  host.appendChild(row);
+ });
 
-const placeholder=document.createElement("option");
-placeholder.value="";
-placeholder.textContent="একটি কোর্স বেছে নিন";
-choice.appendChild(placeholder);
+ (activeData.groups || []).forEach((group,index) => {
+  const wrap = document.createElement("div");
+  wrap.className = "alt-group";
+  const title = document.createElement("div");
+  title.className = "course-name";
+  title.textContent = group.label;
+  const choice = document.createElement("select");
+  choice.className = "alternative";
+  choice.dataset.group = String(index);
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "একটি কোর্স বেছে নিন";
+  choice.appendChild(placeholder);
+  group.options.forEach((course,i) => {
+   const option = document.createElement("option");
+   option.value = String(i);
+   option.textContent = course[1] + " (" + course[0] + ") — " + course[2] + " ক্রেডিট";
+   choice.appendChild(option);
+  });
+  const gradeArea = document.createElement("div");
+  choice.addEventListener("change",() => {
+   gradeArea.replaceChildren();
+   if (choice.value !== "") {
+    const selected = group.options[Number(choice.value)];
+    const meta = document.createElement("p");
+    meta.className = "small";
+    meta.textContent = "নির্বাচিত কোর্স কোড: " + selected[0] + " • " + selected[2] + " ক্রেডিট";
+    gradeArea.append(meta,makeGradeSelect("alternative-grade",selected[2]));
+   }
+   calculateGPA();
+  });
+  wrap.append(title,choice,gradeArea);
+  host.appendChild(wrap);
+ });
+ calculateGPA();
+}
 
-group.options.forEach((course,i)=>{
-const option=document.createElement("option");
-option.value=i;
-option.textContent=course[1]+" ("+course[0]+") — "+course[2]+" ক্রেডিট";
-choice.appendChild(option);
+function calculateGPA() {
+ let earnedCredits = 0;
+ let weightedPoints = 0;
+ let allGradesSelected = true;
+ let failedCourses = 0;
+ let gradedCourses = 0;
+
+ function addCourseResult(select, credit) {
+  if (!select || select.value === "") {
+   allGradesSelected = false;
+   return;
+  }
+  gradedCourses++;
+  const point = gradePoints[select.value];
+  // Under the 2013–14 NU Honours regulation, only D or higher earns credit.
+  // F contributes zero points and zero earned credits to the GPA denominator.
+  if (select.value === "F") {
+   failedCourses++;
+   return;
+  }
+  if (credit > 0) {
+   earnedCredits += credit;
+   weightedPoints += point * credit;
+  }
+ }
+
+ document.querySelectorAll("#courseList .grade").forEach(select => {
+  addCourseResult(select, Number(select.dataset.credit));
+ });
+
+ document.querySelectorAll("#courseList .alternative").forEach(choice => {
+  if (choice.value === "") {
+   allGradesSelected = false;
+   return;
+  }
+  const group = activeData.groups[Number(choice.dataset.group)];
+  const selectedCourse = group.options[Number(choice.value)];
+  const gradeSelect = choice.parentElement.querySelector(".alternative-grade");
+  addCourseResult(gradeSelect, Number(selectedCourse[2]));
+ });
+
+ document.getElementById("totalCredits").textContent = String(earnedCredits);
+ document.getElementById("gpa").textContent =
+  allGradesSelected && earnedCredits > 0
+   ? (weightedPoints / earnedCredits).toFixed(2)
+   : "—";
+
+ if (!allGradesSelected) {
+  document.getElementById("status").textContent =
+   "GPA দেখতে প্রতিটি বাধ্যতামূলক কোর্সের Grade এবং প্রতিটি বিকল্প গ্রুপ থেকে একটি কোর্স ও তার Grade নির্বাচন করুন।";
+ } else {
+  document.getElementById("status").textContent =
+   "সব কোর্সের Grade দেওয়া হয়েছে।" +
+   (failedCourses ? " F পাওয়া কোর্স: " + failedCourses + "টি; এগুলোর ক্রেডিট GPA-তে গণনা হয়নি।" : "") +
+   (gradedCourses === 0 ? "" : " Non-Credit কোর্সের ক্রেডিট ০ রাখলে তা GPA-তে প্রভাব ফেলবে না।");
+ }
+}
+
+// Weighted four-year CGPA: sum(year GPA × earned credits) / sum(earned credits).
+function calculateCGPA() {
+ let totalCredits = 0;
+ let totalPoints = 0;
+ let completedYears = 0;
+ let invalid = false;
+ for (let year = 1; year <= 4; year++) {
+  const gpaInput = document.getElementById("gpa" + year);
+  const creditInput = document.getElementById("credit" + year);
+  const gpaText = gpaInput.value.trim();
+  const creditText = creditInput.value.trim();
+  if (!gpaText && !creditText) continue;
+  if (!gpaText || !creditText) { invalid = true; continue; }
+  const gpa = Number(gpaText);
+  const credits = Number(creditText);
+  if (!Number.isFinite(gpa) || !Number.isFinite(credits) || gpa < 0 || gpa > 4 || credits <= 0) {
+   invalid = true; continue;
+  }
+  completedYears++;
+  totalCredits += credits;
+  totalPoints += gpa * credits;
+ }
+ document.getElementById("cgpaCredits").textContent = totalCredits ? totalCredits.toFixed(2).replace(/\.00$/, "") : "0";
+ document.getElementById("cgpaResult").textContent = !invalid && completedYears > 0 ? (totalPoints / totalCredits).toFixed(2) : "—";
+ const status = document.getElementById("cgpaStatus");
+ if (invalid) status.textContent = "প্রতিটি বর্ষে GPA ও অর্জিত ক্রেডিট দুটোই দিন। GPA ০–৪ এবং ক্রেডিট শূন্যের বেশি হতে হবে।";
+ else if (completedYears === 0) status.textContent = "GPA ও ক্রেডিট লিখলে হিসাব স্বয়ংক্রিয়ভাবে হবে।";
+ else if (completedYears < 4) status.textContent = completedYears + "টি বর্ষের তথ্য দিয়ে অস্থায়ী CGPA দেখানো হয়েছে। চূড়ান্ত CGPA পেতে চার বর্ষের তথ্য দিন।";
+ else status.textContent = "চার বর্ষের তথ্য দিয়ে ওজনযুক্ত CGPA হিসাব করা হয়েছে।";
+}
+for (let year = 1; year <= 4; year++) {
+ document.getElementById("gpa" + year).addEventListener("input", calculateCGPA);
+ document.getElementById("credit" + year).addEventListener("input", calculateCGPA);
+}
+document.getElementById("clearCgpa").addEventListener("click", () => {
+ for (let year = 1; year <= 4; year++) {
+  document.getElementById("gpa" + year).value = "";
+  document.getElementById("credit" + year).value = "";
+ }
+ calculateCGPA();
 });
 
-const gradeArea=document.createElement("div");
-
-choice.onchange=()=>{
-gradeArea.replaceChildren();
-
-if(choice.value!==""){
-const selected=group.options[Number(choice.value)];
-
-const meta=document.createElement("p");
-meta.className="small";
-meta.textContent="কোর্স কোড: "+selected[0]+" • "+selected[2]+" ক্রেডিট";
-
-gradeArea.append(meta,makeGradeSelect("alternative-grade",selected[2]));
-}
-
-calculateGPA();
-};
-
-wrap.append(title,choice,gradeArea);
-host.appendChild(wrap);
+document.getElementById("back").addEventListener("click",() => {
+ activeData = null;
+ showOnly(step1);
 });
-
-calculateGPA();
-}
-
-function calculateGPA(){
-let totalCredits=0;
-let weightedPoints=0;
-let allSelected=true;
-
-document.querySelectorAll("#courseList .grade").forEach(select=>{
-const credit=Number(select.dataset.credit);
-totalCredits+=credit;
-
-if(select.value===""){
-allSelected=false;
-}else{
-weightedPoints+=grades[select.value]*credit;
-}
-});
-
-document.querySelectorAll("#courseList .alternative").forEach(choice=>{
-if(choice.value===""){
-allSelected=false;
-return;
-}
-
-const group=activeData.groups[Number(choice.dataset.group)];
-const selected=group.options[Number(choice.value)];
-const credit=Number(selected[2]);
-
-totalCredits+=credit;
-
-const gradeSelect=choice.parentElement.querySelector(".alternative-grade");
-
-if(!gradeSelect||gradeSelect.value===""){
-allSelected=false;
-}else{
-weightedPoints+=grades[gradeSelect.value]*credit;
-}
-});
-
-document.getElementById("totalCredits").textContent=totalCredits;
-
-document.getElementById("gpa").textContent=
-totalCredits>0&&allSelected?
-(weightedPoints/totalCredits).toFixed(2):"—";
-
-document.getElementById("status").textContent=
-allSelected?
-"সব কোর্সের Grade দেওয়া হয়েছে।":
-"GPA দেখতে প্রতিটি কোর্সের Grade নির্বাচন করুন।";
-}
-
-document.getElementById("back").onclick=()=>{
-activeData=null;
-showOnly(step1);
-};
-
 </script>
 </body>
 </html>
